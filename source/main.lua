@@ -30,7 +30,6 @@ local color = require("util.color")
 local gui = require("gui")
 
 local ease = require("ease")
-
 local web = require("web")
 local downloader = require("downloader")
 
@@ -377,6 +376,16 @@ function love.drawControllerOverlay()
 		end
 
 		overlay.draw(controller)
+
+		if music.CURRENT_FILENAME then
+			graphics.setFont(DEBUG_FONT)
+			graphics.setColor(255, 255, 255, 255)
+		
+			local textX = 4 + 64 + 10   -- 10px padding after port icon
+			local textY = 256 - 32      -- vertically centered relative to port
+		
+			graphics.print(music.CURRENT_FILENAME, textX, textY)
+		end
 
 		if PANEL_SETTINGS:GetDebuggingInputFlags() > 0 then
 			local x, y = memory.game.translateJoyStick(controller.joystick.x, controller.joystick.y)
