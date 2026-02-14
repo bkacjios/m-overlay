@@ -1,4 +1,4 @@
-local music = {
+ local music = {
 	PLAYLIST = {},
 	SONGS = {},
 	PLAYLIST_ID = -1,
@@ -357,6 +357,7 @@ function music.playNextTrack()
 		
 		if music.PLAYING then
 			local path = music.PLAYING.INFO.FILEPATH
+			music.CURRENT_FILENAME = music.PLAYING.INFO.FILENAME
 			if music.PLAYLIST_ID == 0x0 then
 				log.info("[MUSIC] Playing track #%d for menu (%q)", track_id, path)
 			else
