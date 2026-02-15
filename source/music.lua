@@ -382,9 +382,9 @@ end
 
 function music.draw()
 	if music.MUTED then
-		love.graphics.setColor(255, 255, 255, 255)
+		love.graphics.setColor(1, 1, 1, 1)
 		love.graphics.easyDraw(MUTED_TEXTURE, 256 - 16, 256 - 68, 0, 32, 32)
-	end
+	end 
 end
 
 memory.hook("frame", "Melee - Music Think", music.playNextTrack)
